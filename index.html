@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Anju Mohan — Cloud & Data Engineer moving into AI Engineering</title>
+<meta name="description" content="Senior Cloud & Data Engineer moving into AI Engineering. Multi-agent LLM systems, RAG, and the streaming/serverless data infrastructure underneath them." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0C1826;
+    --bg-card:#112336;
+    --bg-card-2:#0F1E2E;
+    --ink:#E9EEF4;
+    --muted:#94A6B8;
+    --line:#22384B;
+    --amber:#F0A73D;
+    --amber-dim:#c9852b;
+    --cyan:#46C6CE;
+    --maxw:1080px;
+    --r:14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"IBM Plex Sans",system-ui,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--amber);text-decoration:none;}
+  a:hover{color:var(--amber-dim);}
+  h1,h2,h3{font-family:"Space Grotesk",sans-serif;line-height:1.1;margin:0;letter-spacing:-0.01em;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+  .mono{font-family:"IBM Plex Mono",monospace;}
+  .eyebrow{
+    font-family:"IBM Plex Mono",monospace;
+    font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--cyan);margin:0 0 18px;display:flex;align-items:center;gap:12px;
+  }
+  .eyebrow::before{content:"";width:26px;height:1px;background:var(--cyan);display:inline-block;opacity:.6;}
+  :focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px;}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:rgba(12,24,38,.82);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+  .nav-in{max-width:var(--maxw);margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;}
+  .brand{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:1.05rem;color:var(--ink);letter-spacing:-0.02em;}
+  .brand .dot{color:var(--amber);}
+  .nav-links{display:flex;gap:26px;align-items:center;}
+  .nav-links a{color:var(--muted);font-size:.9rem;}
+  .nav-links a:hover{color:var(--ink);}
+  .nav-cta{border:1px solid var(--line);padding:7px 15px;border-radius:8px;color:var(--ink);font-size:.85rem;font-family:"IBM Plex Mono",monospace;}
+  .nav-cta:hover{border-color:var(--amber);color:var(--amber);}
+  .menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:8px 10px;cursor:pointer;}
+
+  /* HERO */
+  header.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);}
+  .hero-grid{max-width:var(--maxw);margin:0 auto;padding:96px 24px 84px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;}
+  .hero h1{font-size:clamp(2.3rem,5vw,3.5rem);font-weight:700;}
+  .hero h1 .accent{color:var(--amber);}
+  .status{display:inline-flex;align-items:center;gap:9px;font-family:"IBM Plex Mono",monospace;font-size:.78rem;color:var(--muted);border:1px solid var(--line);border-radius:100px;padding:6px 14px;margin-bottom:26px;}
+  .status .live{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 0 rgba(70,198,206,.5);animation:pulse 2.4s infinite;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(70,198,206,.45);}70%{box-shadow:0 0 0 8px rgba(70,198,206,0);}100%{box-shadow:0 0 0 0 rgba(70,198,206,0);}}
+  .hero p.lede{color:var(--muted);font-size:1.12rem;max-width:34ch;margin:22px 0 32px;}
+  .hero .role{font-family:"IBM Plex Mono",monospace;color:var(--cyan);font-size:.95rem;margin-top:14px;}
+  .cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:4px;}
+  .btn{padding:12px 22px;border-radius:10px;font-weight:600;font-size:.95rem;display:inline-flex;align-items:center;gap:9px;transition:transform .15s ease;}
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--amber);color:#0C1826;}
+  .btn-primary:hover{background:var(--amber);color:#0C1826;}
+  .btn-ghost{border:1px solid var(--line);color:var(--ink);}
+  .btn-ghost:hover{border-color:var(--cyan);color:var(--ink);}
+
+  /* hero graph */
+  .graph-holder{position:relative;height:100%;min-height:320px;display:flex;align-items:center;justify-content:center;}
+  .graph svg{width:100%;max-width:420px;height:auto;overflow:visible;}
+  .edge{stroke:var(--cyan);stroke-width:1.4;fill:none;opacity:.55;stroke-dasharray:260;stroke-dashoffset:260;animation:draw 1.6s ease forwards;}
+  .node circle{fill:var(--bg-card);stroke:var(--amber);stroke-width:1.6;}
+  .node.sup circle{stroke:var(--cyan);}
+  .node text{fill:var(--muted);font-family:"IBM Plex Mono",monospace;font-size:9px;}
+  .node{opacity:0;animation:fade .5s ease forwards;}
+  @keyframes draw{to{stroke-dashoffset:0;}}
+  @keyframes fade{to{opacity:1;}}
+
+  /* SECTIONS */
+  section{padding:82px 0;border-bottom:1px solid var(--line);}
+  .section-title{font-size:clamp(1.6rem,3vw,2.1rem);font-weight:600;margin-bottom:14px;}
+  .section-intro{color:var(--muted);max-width:60ch;margin-bottom:44px;}
+
+  .about-body{font-size:1.15rem;max-width:62ch;color:#CBD6E1;}
+  .about-body strong{color:var(--ink);font-weight:600;}
+  .facts{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px;}
+  .fact{font-family:"IBM Plex Mono",monospace;font-size:.82rem;color:var(--muted);border:1px solid var(--line);border-radius:8px;padding:9px 14px;}
+  .fact b{color:var(--amber);font-weight:500;}
+
+  /* PROJECTS */
+  .group-label{font-family:"IBM Plex Mono",monospace;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);margin:0 0 20px;}
+  .group-label.second{margin-top:56px;}
+  .cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .card{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--r);padding:26px;transition:border-color .2s ease,transform .2s ease;display:flex;flex-direction:column;}
+  .card:hover{border-color:var(--cyan);transform:translateY(-3px);}
+  .card.flagship{border-color:var(--amber);grid-column:1 / -1;background:linear-gradient(180deg,#132738,var(--bg-card));}
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px;}
+  .card h3{font-size:1.22rem;font-weight:600;}
+  .flag-tag{font-family:"IBM Plex Mono",monospace;font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:#0C1826;background:var(--amber);padding:4px 9px;border-radius:6px;white-space:nowrap;}
+  .card p{color:var(--muted);font-size:.96rem;margin:0 0 18px;flex:1;}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:18px;}
+  .chip{font-family:"IBM Plex Mono",monospace;font-size:.74rem;color:#B7C6D4;border:1px solid var(--line);border-radius:6px;padding:4px 9px;}
+  .card-link{font-family:"IBM Plex Mono",monospace;font-size:.85rem;color:var(--amber);display:inline-flex;align-items:center;gap:7px;}
+  .card-link .arr{transition:transform .18s ease;}
+  .card:hover .card-link .arr{transform:translate(3px,-3px);}
+
+  /* LEARNING */
+  .learn-note{font-family:"IBM Plex Mono",monospace;font-size:.8rem;color:var(--muted);margin-bottom:26px;}
+  .learn-chips{display:flex;flex-wrap:wrap;gap:10px;}
+  .learn-chips .chip{border-color:#2b4b39;color:#bfe3cf;border-style:dashed;font-size:.82rem;padding:7px 13px;}
+
+  /* EXPERIENCE */
+  .xp{display:grid;grid-template-columns:170px 1fr;gap:8px 30px;padding:24px 0;border-top:1px solid var(--line);}
+  .xp:first-of-type{border-top:none;}
+  .xp .when{font-family:"IBM Plex Mono",monospace;font-size:.82rem;color:var(--cyan);}
+  .xp h3{font-size:1.15rem;font-weight:600;margin-bottom:4px;}
+  .xp .co{color:var(--muted);font-size:.92rem;margin-bottom:12px;}
+  .xp ul{margin:0;padding-left:18px;color:#C1CDD8;font-size:.96rem;}
+  .xp li{margin-bottom:6px;}
+
+  /* STACK */
+  .stack-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px 48px;}
+  .stack-col h3{font-family:"IBM Plex Mono",monospace;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;color:var(--amber);margin-bottom:14px;font-weight:500;}
+  .stack-col p{color:#C1CDD8;margin:0;font-size:.98rem;}
+
+  /* FOOTER */
+  footer{padding:70px 0 60px;text-align:center;}
+  footer h2{font-size:clamp(1.5rem,3vw,2rem);margin-bottom:14px;}
+  footer p{color:var(--muted);margin:0 auto 30px;max-width:44ch;}
+  .foot-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+  .foot-note{margin-top:44px;font-family:"IBM Plex Mono",monospace;font-size:.75rem;color:#5f7386;}
+
+  @media (max-width:820px){
+    .hero-grid{grid-template-columns:1fr;padding:64px 24px 56px;}
+    .graph-holder{order:-1;min-height:220px;}
+    .graph svg{max-width:300px;}
+    .cards{grid-template-columns:1fr;}
+    .stack-grid{grid-template-columns:1fr;}
+    .xp{grid-template-columns:1fr;gap:4px;}
+    .xp .when{margin-bottom:6px;}
+    .nav-links{display:none;}
+    .menu-btn{display:inline-flex;}
+    .nav-links.open{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 24px 18px;}
+    .nav-links.open a{padding:11px 0;border-bottom:1px solid var(--line);width:100%;}
+    .nav-links.open .nav-cta{border:1px solid var(--line);margin-top:10px;text-align:center;}
+  }
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.in{opacity:1;transform:none;}
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;scroll-behavior:auto!important;}
+    .reveal{opacity:1;transform:none;}
+    .edge{stroke-dashoffset:0;}
+    .node{opacity:1;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <a class="brand" href="#top">Anju Mohan<span class="dot">.</span></a>
+    <div class="nav-links" id="navlinks">
+      <a href="#about">About</a>
+      <a href="#work">Projects</a>
+      <a href="#learning">Learning</a>
+      <a href="#experience">Experience</a>
+      <a href="#stack">Stack</a>
+      <a class="nav-cta" href="https://github.com/amohan601" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">Menu</button>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-grid">
+    <div>
+      <span class="status"><span class="live"></span> Cloud &amp; Data Engineer &rarr; AI Engineer</span>
+      <h1>I build the data infrastructure <span class="accent">AI runs on</span> — and now the AI systems themselves.</h1>
+      <p class="lede">Ten years of streaming pipelines, serverless orchestration, and enterprise data platforms — now channeled into multi-agent LLM systems.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#work">View projects</a>
+        <a class="btn btn-ghost" href="https://linkedin.com/in/anju-mohan" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <!-- Optional: add your resume. <a class="btn btn-ghost" href="RESUME_URL" target="_blank" rel="noopener">Résumé ↗</a> -->
+      </div>
+    </div>
+    <div class="graph-holder">
+      <!-- Signature: an orchestration graph — a nod to both a data DAG and a multi-agent supervisor graph -->
+      <div class="graph" aria-hidden="true">
+        <svg viewBox="0 0 300 260" xmlns="http://www.w3.org/2000/svg">
+          <path class="edge" style="animation-delay:.1s"  d="M150 40 L70 120" />
+          <path class="edge" style="animation-delay:.2s"  d="M150 40 L150 120" />
+          <path class="edge" style="animation-delay:.3s"  d="M150 40 L230 120" />
+          <path class="edge" style="animation-delay:.6s"  d="M70 120 L150 210" />
+          <path class="edge" style="animation-delay:.7s"  d="M150 120 L150 210" />
+          <path class="edge" style="animation-delay:.8s"  d="M230 120 L150 210" />
+          <g class="node sup" style="animation-delay:.1s"><circle cx="150" cy="40" r="17"/><text x="150" y="43" text-anchor="middle">supervisor</text></g>
+          <g class="node" style="animation-delay:.5s"><circle cx="70"  cy="120" r="15"/><text x="70" y="123" text-anchor="middle">triage</text></g>
+          <g class="node" style="animation-delay:.6s"><circle cx="150" cy="120" r="15"/><text x="150" y="123" text-anchor="middle">retrieve</text></g>
+          <g class="node" style="animation-delay:.7s"><circle cx="230" cy="120" r="15"/><text x="230" y="123" text-anchor="middle">tools</text></g>
+          <g class="node sup" style="animation-delay:1s"><circle cx="150" cy="210" r="16"/><text x="150" y="213" text-anchor="middle">answer</text></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap reveal">
+    <p class="eyebrow">About</p>
+    <p class="about-body">
+      Senior engineer with 10+ years building large-scale, cloud-native data and application systems — <strong>real-time Kafka streaming pipelines</strong>, <strong>AWS serverless orchestration</strong>, and enterprise-scale ETL, mostly in regulated healthcare. For the past year I've been applying that foundation to AI: <strong>multi-agent orchestration with LangGraph</strong>, retrieval-augmented generation over vector stores, and tool-calling agents. My focus now is productionizing LLM systems — deployment, evaluation, and observability.
+    </p>
+    <div class="facts">
+      <span class="fact"><b>10+</b> years engineering</span>
+      <span class="fact"><b>@</b> HCSC (healthcare)</span>
+      <span class="fact"><b>AWS</b> Certified</span>
+      <span class="fact"><b>Georgia Tech</b></span>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Selected work</p>
+      <h2 class="section-title">Projects</h2>
+      <p class="section-intro">Grouped by what they are. The agentic systems are where I'm heading; the data &amp; ML work is the foundation it's built on.</p>
+    </div>
+
+    <p class="group-label reveal">// Agentic &amp; LLM systems</p>
+    <div class="cards">
+      <article class="card flagship reveal">
+        <div class="card-top">
+          <h3>Rural Healthcare Navigator</h3>
+          <span class="flag-tag">Flagship</span>
+        </div>
+        <p>A multi-agent LangGraph system that helps rural patients find providers, understand symptoms, and prepare for visits. Supervisor-pattern agent graph (triage, resource finder, insurance checker, visit prep), RAG over a Qdrant vector store, tool-calling agents for geocoding and provider registries, structured output, and human-in-the-loop review.</p>
+        <div class="chips">
+          <span class="chip">Python</span><span class="chip">LangGraph</span><span class="chip">RAG</span><span class="chip">Qdrant</span><span class="chip">FastAPI</span><span class="chip">Streamlit</span>
+        </div>
+        <a class="card-link" href="https://github.com/amohan601/rural-healthcare-navigator" target="_blank" rel="noopener">View repository <span class="arr">↗</span></a>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-top"><h3>LLM Insurance Benefit Reader</h3></div>
+        <p>An LLM-powered reader that ingests insurance benefit documents and returns structured, queryable data instead of dense PDFs.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">LLM</span><span class="chip">structured output</span></div>
+        <a class="card-link" href="https://github.com/amohan601/llm-insurancebenefit-reader" target="_blank" rel="noopener">View repository <span class="arr">↗</span></a>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-top"><h3>More on the way</h3></div>
+        <p>Currently building through the Agentic AI 3.0 track — MCP servers, agent evaluation, and multi-framework orchestration. New projects land here as they ship.</p>
+        <div class="chips"><span class="chip">MCP</span><span class="chip">AgentOps</span><span class="chip">multi-agent</span></div>
+        <a class="card-link" href="https://github.com/amohan601" target="_blank" rel="noopener">Follow on GitHub <span class="arr">↗</span></a>
+      </article>
+    </div>
+
+    <p class="group-label second reveal">// Data &amp; ML</p>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="card-top"><h3>ADHD Prediction — Kaggle Datathon</h3></div>
+        <p>Supervised machine learning predicting ADHD in women from a human brain-mapping dataset, built for a 2025 Kaggle datathon.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">scikit-learn</span><span class="chip">pandas</span><span class="chip">Jupyter</span></div>
+        <a class="card-link" href="https://github.com/amohan601/kaggle-datathon-2025" target="_blank" rel="noopener">View repository <span class="arr">↗</span></a>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-top"><h3>Netflix Movies Data Pipeline</h3></div>
+        <p>A batch data-engineering pipeline analyzing Netflix movie data, with rating- and vote-based recommendation logic and genre rollups.</p>
+        <div class="chips"><span class="chip">Mage AI</span><span class="chip">PySpark</span><span class="chip">Terraform</span><span class="chip">GCP</span></div>
+        <a class="card-link" href="https://github.com/amohan601/dataengineering-netflix-movies" target="_blank" rel="noopener">View repository <span class="arr">↗</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="learning">
+  <div class="wrap reveal">
+    <p class="eyebrow">In progress</p>
+    <h2 class="section-title">Currently learning</h2>
+    <p class="learn-note">// Agentic AI 3.0 — Krish Naik Academy. These graduate into projects above as I build with them.</p>
+    <div class="learn-chips">
+      <span class="chip">MCP &amp; A2A protocols</span>
+      <span class="chip">Agentic RAG</span>
+      <span class="chip">Multi-agent patterns (Supervisor · Swarm · Mesh)</span>
+      <span class="chip">AgentOps &amp; evaluation (LangSmith · Langfuse)</span>
+      <span class="chip">Agent security &amp; guardrails</span>
+      <span class="chip">CrewAI</span>
+      <span class="chip">OpenAI Agents SDK</span>
+      <span class="chip">LlamaIndex</span>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Experience</p>
+      <h2 class="section-title">Where I've built</h2>
+    </div>
+    <div class="reveal">
+      <div class="xp">
+        <div class="when">Mar 2025 — Present</div>
+        <div>
+          <h3>Senior Cloud &amp; Data Engineer</h3>
+          <div class="co">Health Care Service Corporation (HCSC)</div>
+          <ul>
+            <li>Lead delivery of AWS cloud-native applications for healthcare claims, enrollment, and customer systems.</li>
+            <li>Architect microservices in Java, Python, Node.js, and Go across Lambda, Step Functions, SQS, and API Gateway.</li>
+            <li>Build and tune large-scale data pipelines with AWS Glue and PySpark; instrument observability with CloudWatch.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="xp">
+        <div class="when">Jun 2020 — Mar 2025</div>
+        <div>
+          <h3>Senior Application Engineer / Application Consultant</h3>
+          <div class="co">Cigna Healthcare</div>
+          <ul>
+            <li>Built real-time, event-driven streaming ETL pipelines with Kafka and Spring Boot microservices.</li>
+            <li>Engineered schema-transformation pipelines (relational → structured JSON) for enterprise data integration.</li>
+            <li>Led migration of on-premise systems to AWS using Step Functions, SQS, and Lambda.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow">Toolkit</p>
+      <h2 class="section-title">Tech stack</h2>
+      <p class="section-intro">Things I've built with in production or in projects.</p>
+    </div>
+    <div class="stack-grid reveal">
+      <div class="stack-col">
+        <h3>AI / LLM systems</h3>
+        <p>LangGraph · LangChain · Retrieval-Augmented Generation (RAG) · Qdrant (vector DB) · tool-calling / function calling · structured output · multi-agent orchestration</p>
+      </div>
+      <div class="stack-col">
+        <h3>ML foundations</h3>
+        <p>Python · scikit-learn · pandas · NumPy · Jupyter · supervised learning</p>
+      </div>
+      <div class="stack-col">
+        <h3>Cloud &amp; data</h3>
+        <p>AWS (Lambda · Step Functions · SQS · SNS · API Gateway · S3 · Glue · Kinesis · DynamoDB · RDS · CloudFormation · EC2 · IAM · KMS) · Apache Kafka · PySpark · ETL / ELT · Terraform · GCP</p>
+      </div>
+      <div class="stack-col">
+        <h3>Languages</h3>
+        <p>Java · Python · Node.js · Go · SQL</p>
+      </div>
+      <div class="stack-col">
+        <h3>Backend &amp; infra</h3>
+        <p>Spring Boot · microservices · REST &amp; SOAP APIs · OpenAPI/Swagger · Docker · Kubernetes · OpenShift · PostgreSQL · MongoDB · Oracle · SQL Server</p>
+      </div>
+      <div class="stack-col">
+        <h3>Delivery</h3>
+        <p>CI/CD (Jenkins · GitLab) · Maven · Agile / Scrum · TestNG · Cucumber BDD · Splunk</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap reveal">
+    <h2>Let's talk AI engineering.</h2>
+    <p>Open to conversations about multi-agent systems, LLM infrastructure, and healthcare AI.</p>
+    <div class="foot-links">
+      <a class="btn btn-primary" href="https://linkedin.com/in/anju-mohan" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="btn btn-ghost" href="https://github.com/amohan601" target="_blank" rel="noopener">GitHub ↗</a>
+      <!-- Optional: <a class="btn btn-ghost" href="mailto:YOUR_EMAIL">Email ↗</a> -->
+    </div>
+    <p class="foot-note">Built &amp; designed by Anju Mohan · 2026</p>
+  </div>
+</footer>
+
+<script>
+  // mobile menu
+  var btn = document.getElementById('menuBtn'), links = document.getElementById('navlinks');
+  btn.addEventListener('click', function(){
+    var open = links.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+  });
+  links.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){ links.classList.remove('open'); btn.setAttribute('aria-expanded', false); }
+  });
+  // scroll reveals
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+  }, {threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+</script>
+</body>
+</html>
