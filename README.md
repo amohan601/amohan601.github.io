@@ -14,10 +14,10 @@ Senior engineer with 10+ years designing large-scale, cloud-native data and appl
 
 For the past year I've been applying that foundation to AI: multi-agent orchestration with **LangChain**, **LangGraph**, **retrieval-augmented generation (RAG)** over vector stores, tool-calling agents, and structured LLM output. My focus now is productionizing LLM systems — deployment, evaluation, and observability.
 
-- 🏥 Currently: Senior Cloud & Data Engineer @ HCSC
+- 🏥 Currently: Senior Cloud & Application/Data Engineer @ HCSC
 - 🎓 Georgia Tech — M.S. Computer Science with a specialization in Machine Learning
 - ☁️ AWS Certified
-- 🔭 Currently learning —  MCP & A2A protocols · Agentic RAG · multi-agent patterns (Supervisor · Swarm · Mesh) · AgentOps & evaluation (LangSmith · Langfuse) · agent security & guardrails · frameworks incl. LangChain, Langgraph, CrewAI, OpenAI Agents SDK & LlamaIndex
+- 🔭 Currently learning — A2A protocols · Agentic RAG · multi-agent patterns (Supervisor · Swarm · Mesh) · AgentOps & evaluation (LangSmith · Langfuse) · agent security & guardrails · frameworks incl. CrewAI, OpenAI Agents SDK & LlamaIndex
 
 ---
 
@@ -25,9 +25,17 @@ For the past year I've been applying that foundation to AI: multi-agent orchestr
 
 ### 🤖 Agentic & LLM Systems
 
-#### 🧭 [Rural Healthcare Navigator](https://github.com/amohan601/rural-healthcare-navigator) — *flagship*
+#### 🏭 [Meridian AI](https://github.com/amohan601/meridian-ai) — *flagship*
+Full-stack multi-agent procurement-audit app. Three specialist agents (risk & compliance, tax & treasury, finance & control) feed a CFO-memo step that returns a decision — approve, conditional hold, or reject — alongside document-grounded RAG Q&A over uploaded policy PDFs. Multi-strategy retrieval (similarity, MMR, multi-query, HyDE), structured logging, tests, and a Docker / GCP deploy path.
+`Python` · `LangChain` · `RAG` · `Chroma` · `FastAPI` · `React` · `Gemini` · `Docker`
+
+#### 🧭 [Rural Healthcare Navigator](https://github.com/amohan601/rural-healthcare-navigator)
 Multi-agent **LangGraph** system that helps rural patients find providers, understand symptoms, and prepare for visits. Supervisor-pattern agent graph (triage, resource finder, insurance checker, visit prep), **RAG over Qdrant**, tool-calling agents (geocoding + provider registries), structured output, and human-in-the-loop review.
-`Python` · `LangChain` `LangGraph` · `RAG` · `Qdrant` · `FastAPI` · `Streamlit`
+`Python` · `LangChain` · `LangGraph` · `RAG` · `Qdrant` · `FastAPI` · `Streamlit`
+
+#### 📝 [AI Resume Matcher](https://github.com/amohan601/ai-resume-matcher)
+Agentic app that scores a resume against a job description and, with human approval, generates a tailored `.docx`. LangChain agentic patterns, structured output, human-in-the-loop, and MCP integration.
+`Python` · `LangChain` · `MCP` · `structured output` · `HITL`
 
 #### 📄 [LLM Insurance Benefit Reader](https://github.com/amohan601/llm-insurancebenefit-reader)
 LLM-powered extraction that reads insurance benefit documents and returns structured, queryable data.
@@ -59,10 +67,10 @@ Batch data-engineering pipeline analyzing Netflix movie data with rating/vote-ba
 ---
 
 ## Tech Stack
-<!-- Living list — add tools here as new projects introduce them (e.g. Bedrock, RAGAS, Presidio, MCP). -->
+<!-- Living list — add tools here as new projects introduce them (e.g. Bedrock, RAGAS, Presidio). -->
 
 **AI / ML & LLM Systems**
-LangGraph · LangChain · Retrieval-Augmented Generation (RAG) · Qdrant (vector DB) · tool-calling / function calling · structured output · multi-agent orchestration · scikit-learn · pandas · NumPy
+LangGraph · LangChain · Retrieval-Augmented Generation (RAG) · multi-strategy retrieval (similarity · MMR · multi-query · HyDE) · Qdrant · Chroma (vector DBs) · MCP (Model Context Protocol) · tool-calling / function calling · structured output · human-in-the-loop (HITL) · multi-agent orchestration · OpenAI · Gemini · scikit-learn · pandas · NumPy
 
 **Cloud & Data**
 AWS (Lambda · Step Functions · SQS · API Gateway · Glue · S3 · CloudFormation) · Apache Kafka · PySpark · ETL / ELT · Terraform · GCP
@@ -71,10 +79,10 @@ AWS (Lambda · Step Functions · SQS · API Gateway · Glue · S3 · CloudFormat
 Java · Python · Node.js · Go · SQL
 
 **Backend & Infra**
-Spring Boot · microservices · REST APIs · Docker · Kubernetes · OpenShift · PostgreSQL · MongoDB · Jenkins · Git
+FastAPI · Spring Boot · React · microservices · REST APIs · Docker · Kubernetes · OpenShift · PostgreSQL · MongoDB · Jenkins · Git
 
 <p>
-  <img src="https://skillicons.dev/icons?i=aws,gcp,java,python,nodejs,go,spring,kafka,postgres,mongodb,docker,kubernetes,terraform,git" alt="tech stack icons" />
+  <img src="https://skillicons.dev/icons?i=aws,gcp,java,python,nodejs,go,spring,fastapi,react,kafka,postgres,mongodb,docker,kubernetes,terraform,git" alt="tech stack icons" />
 </p>
 
 ---
